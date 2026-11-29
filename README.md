@@ -1,10 +1,10 @@
 In the ever-evolving landscape of software development and deployment, the integration of robust security practices into the development pipeline has become imperative. DevSecOps, an amalgamation of Development, Security, and Operations, emphasizes the integration of security measures throughout the software development lifecycle, promoting a proactive approach to mitigate potential vulnerabilities and threats.
 
-This blog serves as a comprehensive guide to deploying a Hotstar clone—a popular streaming platform—using the principles of DevSecOps on Amazon Web Services (AWS). The deployment process encompasses the utilization of various tools and services, including Docker, Jenkins, Java, SonarQube, AWS CLI, Kubectl, and Terraform, to automate, secure, and streamline the deployment pipeline.
+This blog serves as a comprehensive guide to deploying a Streaming web app clone—a popular streaming platform—using the principles of DevSecOps on Amazon Web Services (AWS). The deployment process encompasses the utilization of various tools and services, including Docker, Jenkins, Java, SonarQube, AWS CLI, Kubectl, and Terraform, to automate, secure, and streamline the deployment pipeline.
 
 The journey begins with the setup of an AWS EC2 instance configured with Ubuntu, granting it a specific IAM role to facilitate the learning process. Subsequently, an automated script is crafted to install crucial tools and dependencies required for the deployment pipeline, ensuring efficiency and consistency in the setup process.
 
-Central to this DevSecOps approach is the orchestration through Jenkins jobs, where stages are defined to execute tasks such as creating an Amazon EKS cluster, deploying the Hotstar clone application, and implementing security measures at various stages of the deployment.
+Central to this DevSecOps approach is the orchestration through Jenkins jobs, where stages are defined to execute tasks such as creating an Amazon EKS cluster, deploying the Streaming web app clone application, and implementing security measures at various stages of the deployment.
 
 The integration of security practices is a pivotal aspect of this process. Utilizing SonarQube, OWASP, and Docker Scout, the blog will elucidate how static code analysis, security checks, and container security scans are seamlessly embedded within the pipeline. These measures fortify the application against potential vulnerabilities, ensuring a robust and secure deployment.
 
@@ -41,7 +41,7 @@ Docker
 - Creating Jenkins jobs for:
 
 Creating an EKS cluster
-- Deploying the Hotstar clone application
+- Deploying the Streaming web app clone application
 
 Configuring the Jenkins job stages:
 
@@ -352,7 +352,7 @@ pipeline{
     stages {
         stage('Checkout from Git'){
             steps{
-                git branch: 'main', url: 'https://github.com/Aj7Ay/Hotstar-Clone.git'
+                git branch: 'main', url: 'https://github.com/Aj7Ay/Streaming web app-Clone.git'
             }
         }
         stage('Terraform version'){
@@ -408,7 +408,7 @@ Ec2 instance is created for the Node group
 
 ![](https://cdn.hashnode.com/res/hashnode/image/upload/v1698399114464/0de48def-b2d5-4200-aae4-ed9242ca8625.png?auto=compress,format&format=webp&auto=compress,format&format=webp&auto=compress,format&format=webp)
 
-### Step 3B: Hotstar job
+### Step 3B: Streaming web app job
 
 **Plugins installation & setup (Java, Sonar, Nodejs, owasp, Docker)**
 
@@ -556,14 +556,14 @@ pipeline{
         }
         stage('Checkout from Git'){
             steps{
-                git branch: 'main', url: 'https://github.com/Aj7Ay/Hotstar-Clone.git'
+                git branch: 'main', url: 'https://github.com/Aj7Ay/Streaming web app-Clone.git'
             }
         }
         stage("Sonarqube Analysis "){
             steps{
                 withSonarQubeEnv('sonar-server') {
-                    sh ''' $SCANNER_HOME/bin/sonar-scanner -Dsonar.projectName=Hotstar \
-                    -Dsonar.projectKey=Hotstar'''
+                    sh ''' $SCANNER_HOME/bin/sonar-scanner -Dsonar.projectName=Streaming web app \
+                    -Dsonar.projectKey=Streaming web app'''
                 }
             }
         }
@@ -599,9 +599,9 @@ pipeline{
             steps{
                 script{
                    withDockerRegistry(credentialsId: 'docker', toolName: 'docker'){
-                       sh "docker build -t hotstar ."
-                       sh "docker tag hotstar sevenajay/hotstar:latest "
-                       sh "docker push sevenajay/hotstar:latest"
+                       sh "docker build -t Streaming web app ."
+                       sh "docker tag Streaming web app sevenajay/Streaming web app:latest "
+                       sh "docker push sevenajay/Streaming web app:latest"
                     }
                 }
             }
@@ -610,16 +610,16 @@ pipeline{
             steps {
                 script{
                    withDockerRegistry(credentialsId: 'docker', toolName: 'docker'){
-                       sh 'docker-scout quickview sevenajay/hotstar:latest'
-                       sh 'docker-scout cves sevenajay/hotstar:latest'
-                       sh 'docker-scout recommendations sevenajay/hotstar:latest'
+                       sh 'docker-scout quickview sevenajay/Streaming web app:latest'
+                       sh 'docker-scout cves sevenajay/Streaming web app:latest'
+                       sh 'docker-scout recommendations sevenajay/Streaming web app:latest'
                    }
                 }   
             }
         }
         stage("deploy_docker"){
             steps{
-                sh "docker run -d --name hotstar -p 3000:3000 sevenajay/hotstar:latest"
+                sh "docker run -d --name Streaming web app -p 3000:3000 sevenajay/Streaming web app:latest"
             }
         }
     }
