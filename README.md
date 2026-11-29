@@ -8,7 +8,7 @@ Central to this DevSecOps approach is the orchestration through Jenkins jobs, wh
 
 The integration of security practices is a pivotal aspect of this process. Utilizing SonarQube, OWASP, and Docker Scout, the blog will elucidate how static code analysis, security checks, and container security scans are seamlessly embedded within the pipeline. These measures fortify the application against potential vulnerabilities, ensuring a robust and secure deployment.
 
-GITHUB : [https://github.com/Aj7Ay/Hotstar-Clone.git](https://github.com/Aj7Ay/Hotstar-Clone.git)
+
 
 #### Prerequisites
 
@@ -769,7 +769,6 @@ Delete the Ec2 instance & IAM role.
 
 Check the load balancer also if it is deleted or not.
 
-Congratulations on completing the journey of deploying your Hotstar clone using DevSecOps practices on AWS! This process has highlighted the power of integrating security measures seamlessly into the deployment pipeline, ensuring not only efficiency but also a robust shield against potential threats.
 
 **Key Highlights:**
 
@@ -778,7 +777,5 @@ Congratulations on completing the journey of deploying your Hotstar clone using 
 - The seamless integration of static code analysis, container security, and automated deployment showcases the strength of DevSecOps methodologies.
 
 **What's Next?** Continue exploring the realm of DevSecOps and cloud technologies. Experiment with new tools, refine your deployment pipelines, and delve deeper into securing your applications effectively.
-
-**Stay Connected:** We hope this guide has been insightful and valuable for your learning journey. Don't hesitate to reach out with questions, feedback, or requests for further topics. Follow us on [Your Social Media Handles] for more tech tutorials, guides, and updates.
 
 Thank you for embarking on this DevSecOps journey with us. Keep innovating, securing, and deploying your applications with confidence!
